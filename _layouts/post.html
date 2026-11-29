@@ -6,4 +6,19 @@ layout: default
 <h1 class="post-title">{{ page.title | escape }}</h1>
 {%- endif -%}
 
-{{ content }}
+<div class="post-body">
+  {%- unless page.toc == false -%}
+  <!-- filled by assets/js/toc.js from the headings below; stays hidden
+       when a post has fewer than two of them -->
+  <nav class="toc" aria-label="Table of contents" hidden>
+    <details class="toc-details">
+      <summary class="toc-summary" data-hoverable="true">contents</summary>
+      <ol class="toc-list"></ol>
+    </details>
+  </nav>
+  {%- endunless -%}
+
+  <article class="post-content">
+    {{ content }}
+  </article>
+</div>

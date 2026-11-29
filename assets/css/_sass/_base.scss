@@ -530,3 +530,145 @@ img.zoomable:focus-visible {
     white-space: nowrap;
     border: 0;
 }
+
+/**
+ * Table of contents (filled by assets/js/toc.js)
+ * narrow screens: collapsible box above the post
+ * wide screens: sticky sidebar in the left gutter, content stays centered
+ */
+$toc-wide: 1240px;
+$toc-width: 12rem;
+$toc-gap: 2.5rem;
+
+.post-body {
+    position: relative;
+}
+.post-content h1,
+.post-content h2,
+.post-content h3 {
+    scroll-margin-top: 1.5rem;
+}
+.toc {
+    margin-bottom: 1.5em;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+.toc-details {
+    border: var(--border);
+    border-radius: 4px;
+    padding: 0.5em 1em;
+}
+.toc-summary {
+    color: var(--lavender);
+    font-family: $heading-font-family;
+    font-size: 1.3em;
+    font-weight: 600;
+    list-style: none;
+    -webkit-user-select: none;
+       -moz-user-select: none;
+            user-select: none;
+}
+.toc-summary::-webkit-details-marker {
+    display: none;
+}
+.toc-summary::before {
+    content: "+ ";
+    color: var(--placeholder-color);
+    font-family: $base-font-family;
+}
+.toc-details[open] > .toc-summary::before {
+    content: "- ";
+}
+.toc-summary:hover {
+    color: var(--link-color);
+}
+.toc-summary:focus-visible {
+    outline: var(--border);
+    outline-offset: 2px;
+}
+.toc .toc-list {
+    list-style: none;
+    margin: 0.5em 0 0.25em;
+    padding: 0;
+}
+.toc-list li {
+    margin: 0;
+    padding: 0.15em 0;
+    text-indent: 0;
+}
+.toc-list li::before {
+    content: none;
+}
+.toc-list .toc-level-2 { padding-left: 1em; }
+.toc-list .toc-level-3 { padding-left: 2em; }
+.toc-list a {
+    display: block;
+    padding-left: 0.6em;
+    border-left: 2px solid transparent;
+    color: var(--placeholder-color);
+    transition: color 0.1s ease-in-out, border-color 0.1s ease-in-out;
+}
+// no [ ] around toc entries, they are a list not inline links
+main .toc-list a::before,
+main .toc-list a::after {
+    content: none;
+}
+.toc-list a:hover,
+.toc-list a:focus-visible {
+    color: var(--link-color);
+    background-color: transparent;
+}
+.toc-list a.active {
+    color: var(--lavender);
+    border-left-color: var(--lavender);
+}
+
+@media (min-width: $toc-wide) {
+    // anchor the sidebar to the whole page column, so it starts level with
+    // the header at the top left instead of below the post title
+    .container {
+        position: relative;
+    }
+    .post-body {
+        position: static;
+    }
+    .toc {
+        position: absolute;
+        top: 25px; // header margin-top
+        bottom: 0;
+        right: calc(100% + #{$toc-gap});
+        width: $toc-width;
+        margin: 0;
+    }
+    .toc-details {
+        position: sticky;
+        top: 25px;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+    }
+    // scrolls on its own when taller than the screen, with no visible
+    // scrollbar; at either end the scroll carries on to the page. Edge fades
+    // (toggled by toc.js) show there is more above or below.
+    .toc .toc-list {
+        max-height: calc(100vh - 6rem);
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+    .toc .toc-list::-webkit-scrollbar {
+        display: none;
+        width: 0;
+    }
+    .toc-list.fade-top {
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 2.5rem);
+                mask-image: linear-gradient(to bottom, transparent, #000 2.5rem);
+    }
+    .toc-list.fade-bottom {
+        -webkit-mask-image: linear-gradient(to top, transparent, #000 2.5rem);
+                mask-image: linear-gradient(to top, transparent, #000 2.5rem);
+    }
+    .toc-list.fade-top.fade-bottom {
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+                mask-image: linear-gradient(to bottom, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    }
+}
