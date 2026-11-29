@@ -378,6 +378,112 @@ header p {
     }
 }
 
+/**
+ * Scrollbar
+ */
+/* Chrome, Edge, Safari: full styling via pseudo elements */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background-color: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border: 1px solid var(--scrollbar-track);
+    border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+    background-color: var(--scrollbar-thumb-hover);
+}
+::-webkit-scrollbar-corner {
+    background-color: var(--scrollbar-track);
+}
+/* Firefox: only colors and width. Kept out of Chrome, where scrollbar-color
+   would override the pseudo element styling above. */
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+}
+
+/**
+ * Image zoom
+ */
+img.zoomable {
+    transition: opacity 0.15s ease-in-out;
+}
+img.zoomable:hover {
+    opacity: 0.85;
+}
+img.zoomable:focus-visible {
+    outline: var(--border);
+    outline-offset: 4px;
+}
+.zoom-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(17, 17, 27, 0.92);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease-in-out, visibility 0.2s;
+    touch-action: none;
+    overscroll-behavior: contain;
+    -webkit-user-select: none;
+       -moz-user-select: none;
+            user-select: none;
+}
+.zoom-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+.zoom-image {
+    display: block;
+    margin: 0;
+    max-width: 92vw;
+    max-height: 88vh;
+    object-fit: contain;
+    transform-origin: center center;
+    transition: transform 0.25s ease-out;
+    will-change: transform;
+    -webkit-user-drag: none;
+}
+.zoom-image.no-anim {
+    transition: none;
+}
+.zoom-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: var(--border);
+    border-radius: 4px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: $base-font-family;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+.zoom-close:hover,
+.zoom-close:focus-visible {
+    color: var(--link-color);
+}
+@media (prefers-reduced-motion: reduce) {
+    .zoom-overlay,
+    .zoom-image {
+        transition: none;
+    }
+}
+
 /* readable by search engines / screen readers, not shown */
 .visually-hidden {
     position: absolute;
