@@ -10,7 +10,7 @@
   background: $mocha-mantle;
 
   // Comment
-  .c, .cm, .c1, .cs {
+  .c, .cm, .c1, .cs, .ch, .cpf {
     color: $mocha-overlay2;
   }
   .err {
@@ -70,7 +70,7 @@
   }
 
   // String
-  .s, .sb, .sd, .s2, .sh, .si, .sx, .sr, .s1, .ss {
+  .s, .sa, .sb, .dl, .sd, .s2, .sh, .si, .sx, .sr, .s1, .ss {
     color: $mocha-green;
   }
 
@@ -85,18 +85,28 @@
   }
 
   // Identifier / Special (builtins, attributes, variables, namespaces)
-  .na, .nb, .bp, .nn, .nv, .vc, .vg, .vi {
+  .na, .nb, .bp, .nn, .nv, .vc, .vg, .vi, .vm {
     color: $mocha-flamingo;
   }
 
   // Function
-  .nf {
+  .nf, .fm {
     color: $mocha-blue;
   }
 
   // Label
   .nl {
     color: $mocha-sapphire;
+  }
+
+  // Property
+  .py {
+    color: $mocha-lavender;
+  }
+
+  // Delimiter (braces, commas, semicolons)
+  .p {
+    color: $mocha-overlay2;
   }
 
   .w {

@@ -20,14 +20,19 @@ pre code {
   position: relative;
 }
 
-.highlight {
+// rouge emits <div class="highlight"><pre class="highlight">, so the box
+// styles go on the div only; otherwise padding and margin apply twice.
+div.highlight {
   border-radius: 3px;
   line-height: 1.5;
   margin: 0.2rem 0.2rem 1.25rem;
   padding: 1rem 1.25rem;
+}
 
+.highlight {
   pre {
-    margin-bottom: 0;
+    margin: 0;
+    padding: 0;
     overflow-x: auto;
   }
 
