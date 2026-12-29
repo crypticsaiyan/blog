@@ -1,0 +1,17 @@
+name = "blog-reads"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [
+  { pattern = "blog.crypticsaiyan.me/api/reads/*", zone_name = "crypticsaiyan.me" }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "blog-reads"
+database_id = "f9c553af-2800-472c-b272-c08f39a38352"
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }

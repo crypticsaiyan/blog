@@ -56,3 +56,7 @@ defaults:
 markdown: kramdown
 kramdown:
   syntax_highlighter: rouge
+
+# Cloudflare Worker for read counts, deployed separately
+exclude:
+  - worker

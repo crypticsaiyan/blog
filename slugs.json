@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[{% for post in site.posts %}"{{ post.slug | slugify }}"{% unless forloop.last %},{% endunless %}{% endfor %}]
