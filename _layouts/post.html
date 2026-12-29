@@ -9,7 +9,7 @@ layout: default
 {%- comment -%} reading time at 200 words per minute, rounded up {%- endcomment -%}
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign minutes = words | divided_by: 200.0 | ceil | at_least: 1 %}
-<p class="post-meta">{{ minutes }} min read<span class="post-reads" data-slug="{{ page.slug | slugify }}" data-minutes="{{ minutes }}"></span></p>
+<p class="post-meta">[ {{ minutes }} min read ]<span class="post-reads" data-slug="{{ page.slug | slugify }}" data-minutes="{{ minutes }}"></span></p>
 
 <div class="post-body">
   {%- unless page.toc == false -%}

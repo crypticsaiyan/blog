@@ -7,7 +7,7 @@
 
   const url = `/api/reads/${el.dataset.slug}`;
   const doneKey = `read:${el.dataset.slug}`;
-  const needed = Math.max(15, Number(el.dataset.minutes) * 60 * 0.3);
+  const needed = Math.min(60, Math.max(15, Number(el.dataset.minutes) * 60 * 0.3));
 
   // localStorage throws when the browser blocks site data
   const store = {
@@ -20,7 +20,7 @@
       const res = await fetch(url, options);
       if (!res.ok) return false;
       const { reads } = await res.json();
-      el.textContent = ` · ${reads} ${reads === 1 ? "read" : "reads"}`;
+      el.textContent = ` [ ${reads} ${reads === 1 ? "read" : "reads"} ]`;
       return true;
     } catch {
       return false;
