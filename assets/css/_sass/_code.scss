@@ -1,7 +1,12 @@
 code {
-  padding: .15em .4em;
-  border-radius: 4px;
-  background-color: var(--inline-code-background);
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--inline-code-color);
+}
+
+// linked code keeps the link color
+a code {
+  color: inherit;
 }
 
 pre {
@@ -12,8 +17,6 @@ pre {
 pre code {
   color: inherit;
   font-size: 100%;
-  padding: 0;
-  background-color: transparent;
 }
 
 .highlighter-rouge {

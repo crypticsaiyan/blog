@@ -11,21 +11,58 @@
 
   var details = toc.querySelector('.toc-details');
   var list = toc.querySelector('.toc-list');
-  var minLevel = Math.min.apply(null, headings.map(function (h) {
-    return Number(h.tagName[1]);
-  }));
-  var links = [];
+  // one entry per heading: { level, link, row, li, parent, sub, toggle }.
+  // sub and toggle exist only on entries with subheadings
+  var entries = [];
 
+  function addSublist(entry) {
+    var sub = document.createElement('ol');
+    sub.id = 'toc-sub-' + entries.indexOf(entry);
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'toc-toggle';
+    toggle.setAttribute('aria-label', 'Subsections of ' + entry.link.textContent);
+    toggle.setAttribute('aria-controls', sub.id);
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.addEventListener('click', function () {
+      sub.hidden = !sub.hidden;
+      toggle.setAttribute('aria-expanded', String(!sub.hidden));
+      update();
+    });
+    entry.row.insertBefore(toggle, entry.link);
+    entry.li.appendChild(sub);
+    entry.sub = sub;
+  }
+
+  var parent = null;
   headings.forEach(function (h) {
+    var level = Number(h.tagName[1]);
+    while (parent && parent.level >= level) parent = parent.parent;
+
     var li = document.createElement('li');
-    li.className = 'toc-level-' + (Number(h.tagName[1]) - minLevel + 1);
+    var row = document.createElement('div');
+    row.className = 'toc-row';
     var a = document.createElement('a');
     a.href = '#' + h.id;
     a.textContent = h.textContent.trim();
-    li.appendChild(a);
-    list.appendChild(li);
-    links.push(a);
+    row.appendChild(a);
+    li.appendChild(row);
+
+    if (parent && !parent.sub) addSublist(parent);
+    (parent ? parent.sub : list).appendChild(li);
+    parent = { level: level, link: a, row: row, li: li, parent: parent, sub: null };
+    entries.push(parent);
   });
+
+  // link to highlight for an entry: its own, or the outermost collapsed
+  // section hiding it
+  function visibleLink(entry) {
+    var link = entry.link;
+    for (var p = entry.parent; p; p = p.parent) {
+      if (p.sub.hidden) link = p.link;
+    }
+    return link;
+  }
 
   toc.hidden = false;
 
@@ -113,12 +150,13 @@
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
       active = headings.length - 1;
     }
-    if (current === links[active]) return;
+    var next = visibleLink(entries[active]);
+    if (current === next) return;
     if (current) {
       current.classList.remove('active');
       current.removeAttribute('aria-current');
     }
-    current = links[active];
+    current = next;
     current.classList.add('active');
     current.setAttribute('aria-current', 'location');
     revealActive();

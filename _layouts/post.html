@@ -6,6 +6,11 @@ layout: default
 <h1 class="post-title">{{ page.title | escape }}</h1>
 {%- endif -%}
 
+{%- comment -%} reading time at 200 words per minute, rounded up {%- endcomment -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200.0 | ceil | at_least: 1 %}
+<p class="post-meta">{{ minutes }} min read</p>
+
 <div class="post-body">
   {%- unless page.toc == false -%}
   <!-- filled by assets/js/toc.js from the headings below; stays hidden

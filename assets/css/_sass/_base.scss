@@ -1,5 +1,4 @@
 @charset "utf-8";
-@use "sass:list";
 
 /**
  * Style variables
@@ -38,33 +37,29 @@ h6 {
     font-family: $heading-font-family;
     margin: 0px;
     margin-top: 22px;
+    font-style: italic;
     font-weight: 600;
     line-height: 1.7;
     color: var(--text-color);
 }
 h1 {
-    font-size: 1.6rem;
+    font-size: 2rem;
     margin-bottom: 22px;
     border-bottom: var(--border);
     padding-bottom: 0.2em;
 }
-h2 { font-size: 1.35rem; margin-bottom: 20px; }
-// markdown-style level markers ("# ", "## ", ...) on headings in content
-$heading-marks: "#", "##", "###", "####", "#####", "######";
-@for $i from 1 through 6 {
-    main h#{$i}:not(.post-title)::before {
-        content: "#{list.nth($heading-marks, $i)} ";
-        color: var(--placeholder-color);
-        // IBM Plex Mono's # is slanted; JetBrains Mono's is upright
-        font-family: $base-font-family;
-        font-variant-ligatures: none; // keep "##" as separate hashes
-    }
-}
-h3 { font-size: 1.2rem; margin-bottom: 18px; }
-h4 { font-size: 1.1rem; margin-bottom: 17px; }
+h2 { font-size: 1.65rem; margin-bottom: 20px; }
+h3 { font-size: 1.3rem; margin-bottom: 18px; }
+h4 { font-size: 1.15rem; margin-bottom: 17px; }
 h5 { font-size: 1.05rem; margin-bottom: 16px; }
 h6 { font-size: 1rem; margin-bottom: 15px; }
 .post-title { font-size: 2.4rem; margin-bottom: 28px; }
+// reading time, tucked under the title's border
+.post-meta {
+    margin: -16px 0 28px;
+    color: var(--placeholder-color);
+    font-size: 0.9rem;
+}
 p,
 ul,
 ol {
@@ -248,9 +243,20 @@ li > ol {
 :not(.menu) > ul {
     list-style-type: none;
 }
-:not(.menu) > ul > li:before {
+// the dash is out of the text flow, so stray whitespace in the generated html
+// (some items get a newline right after <li>) can't shift the text
+:not(.menu) > ul > li {
+    position: relative;
+    padding-left: calc(1ch + 9px);
+    text-indent: 0;
+}
+:not(.menu) > ul > li::before {
     content: "-";
-    margin-right: 9px;
+    position: absolute;
+    left: 0;
+}
+ul > li > :not(:first-child) {
+    text-indent: 0;
 }
 
 /**
@@ -534,11 +540,13 @@ img.zoomable:focus-visible {
 /**
  * Table of contents (filled by assets/js/toc.js)
  * narrow screens: collapsible box above the post
- * wide screens: sticky sidebar in the left gutter, content stays centered
+ * wide screens: sticky sidebar on the left; sidebar + content are centered
+ * together as one block
  */
 $toc-wide: 1240px;
-$toc-width: 12rem;
-$toc-gap: 2.5rem;
+$toc-width: 18rem;
+$toc-gap: 3rem;
+$toc-sign: 1em; // column for the +/- signs, left of the entries
 
 .post-body {
     position: relative;
@@ -593,17 +601,47 @@ $toc-gap: 2.5rem;
 }
 .toc-list li {
     margin: 0;
-    padding: 0.15em 0;
+    padding: 0;
     text-indent: 0;
 }
 .toc-list li::before {
     content: none;
 }
-.toc-list .toc-level-2 { padding-left: 1em; }
-.toc-list .toc-level-3 { padding-left: 2em; }
+.toc-list ol {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1em;
+}
+.toc-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 0.15em 0 0.15em $toc-sign;
+}
+// +/- on entries with subheadings, same signs as the "contents" toggle
+.toc-toggle {
+    flex: none;
+    width: $toc-sign;
+    margin: 0 0 0 (-$toc-sign);
+    padding: 0;
+    text-align: left;
+    border: none;
+    background: none;
+    color: var(--placeholder-color);
+    font: inherit;
+    cursor: inherit;
+}
+.toc-toggle::before { content: "+"; }
+.toc-toggle[aria-expanded="true"]::before { content: "-"; }
+.toc-toggle:hover {
+    color: var(--link-color);
+}
+.toc-toggle:focus-visible {
+    outline: var(--border);
+}
 .toc-list a {
-    display: block;
-    padding-left: 0.6em;
+    flex: 1;
+    min-width: 0;
+    padding-left: 0.4em;
     border-left: 2px solid transparent;
     color: var(--placeholder-color);
     transition: color 0.1s ease-in-out, border-color 0.1s ease-in-out;
@@ -628,6 +666,10 @@ main .toc-list a::after {
     // the header at the top left instead of below the post title
     .container {
         position: relative;
+    }
+    // shift right by half the sidebar's space, so both halves balance
+    .container:has(.toc:not([hidden])) {
+        left: calc((#{$toc-width} + #{$toc-gap}) / 2);
     }
     .post-body {
         position: static;
