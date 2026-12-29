@@ -29,7 +29,7 @@
     <script src="{{ '/assets/js/image-zoom.js' | relative_url }}" defer></script>
     {%- if page.layout == "post" %}
     <script src="{{ '/assets/js/toc.js' | relative_url }}" defer></script>
-    <script src="{{ '/assets/js/reads.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/reads.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
     {%- endif %}
   </body>
 </html>
