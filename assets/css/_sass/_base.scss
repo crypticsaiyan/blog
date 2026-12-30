@@ -117,6 +117,7 @@ img {
     display: block;
     margin: 0 auto 0.5rem;
     max-width: 100%;
+    height: auto; // the height attribute is only there for the aspect ratio
 }
 img + em {
     color: var(--text-color);
@@ -551,11 +552,26 @@ $toc-sign: 1em; // column for the +/- signs, left of the entries
 .post-body {
     position: relative;
 }
-.post-content h1,
+// post headings start at h2 (header_offset in _config.yml), sized one level up
+.post-content h2 {
+    font-size: 2rem;
+    margin-bottom: 22px;
+    border-bottom: var(--border);
+    padding-bottom: 0.2em;
+}
+.post-content h3 { font-size: 1.65rem; margin-bottom: 20px; }
+.post-content h4 { font-size: 1.3rem; margin-bottom: 18px; }
 .post-content h2,
-.post-content h3 {
+.post-content h3,
+.post-content h4 {
     scroll-margin-top: 1.5rem;
 }
+.post-nav {
+    margin-top: 2em;
+    padding-top: 1em;
+    border-top: var(--border);
+}
+.post-nav p { margin-bottom: 0.4em; }
 .toc {
     margin-bottom: 1.5em;
     font-size: 0.9rem;

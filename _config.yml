@@ -1,5 +1,6 @@
 # Site settings
 title:          "Rahul Joshi's blog"
+tagline:        "Code, setups and building software"
 description:    "Tech tutorials, learnings and deep dives into rabbit holes."
 baseurl:        ""
 url:            "https://blog.crypticsaiyan.me"
@@ -55,6 +56,8 @@ defaults:
 # Build settings
 markdown: kramdown
 kramdown:
+  # "#" in a post becomes <h2>: the post title is the only <h1> on the page
+  header_offset: 1
   syntax_highlighter: rouge
 
 # Cloudflare Worker for read counts, deployed separately

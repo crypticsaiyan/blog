@@ -1,5 +1,6 @@
 ---
-title: Welcome!
+title: "Rahul Joshi's blog"
+footer_label: Welcome!
 layout: home
 permalink: /
 ---

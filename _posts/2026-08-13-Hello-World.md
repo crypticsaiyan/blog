@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Hello World"
+description: "Who I am: a CS undergrad at IIT Dhanbad who uses Arch btw, builds TUIs, CLIs and web apps, and likes hackathons."
 date: 2026-08-13
 ---
 

@@ -16,7 +16,7 @@
     base-uri 'self';
   ">
 
-  <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <title>{% if page.title and page.title != site.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }} | {{ site.tagline }}{% endif %}</title>
 
   {%- seo title=false -%}
   {%- feed_meta -%}

@@ -9,7 +9,8 @@ layout: default
 {%- comment -%} reading time at 200 words per minute, rounded up {%- endcomment -%}
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign minutes = words | divided_by: 200.0 | ceil | at_least: 1 %}
-<p class="post-meta">[ {{ minutes }} min read ]<span class="post-reads" data-slug="{{ page.slug | slugify }}" data-minutes="{{ minutes }}"></span></p>
+<p class="post-meta">[ <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time> ]
+{%- if page.last_modified_at %} [ updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%d %b %Y" }}</time> ]{% endif %} [ {{ minutes }} min read ]<span class="post-reads" data-slug="{{ page.slug | slugify }}" data-minutes="{{ minutes }}"></span></p>
 
 <div class="post-body">
   {%- unless page.toc == false -%}
@@ -26,4 +27,15 @@ layout: default
   <article class="post-content">
     {{ content }}
   </article>
+
+  {%- if page.previous or page.next %}
+  <nav class="post-nav" aria-label="More posts">
+    {%- if page.next %}
+    <p>newer: <a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }}</a></p>
+    {%- endif %}
+    {%- if page.previous %}
+    <p>older: <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title | escape }}</a></p>
+    {%- endif %}
+  </nav>
+  {%- endif %}
 </div>

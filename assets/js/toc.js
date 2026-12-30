@@ -4,7 +4,7 @@
   if (!toc || !content) return;
 
   var headings = Array.prototype.filter.call(
-    content.querySelectorAll('h1, h2, h3'),
+    content.querySelectorAll('h2, h3, h4'),
     function (h) { return h.id; }
   );
   if (headings.length < 2) return;
