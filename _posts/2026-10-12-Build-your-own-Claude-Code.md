@@ -1035,6 +1035,8 @@ Hope you had fun and learnt something useful reading this blog :D. I tried to go
 
 Best of luck building your awesome harness!
 
+*If you enjoyed the blog, I would really appreciate a star on the [jig repo](https://github.com/crypticsaiyan/jig) :)*
+
 ![a flock of jays dancing around the jig logo](/assets/post/jig_outro_loop.webp)
 
 Wanna read more? See the links below.
