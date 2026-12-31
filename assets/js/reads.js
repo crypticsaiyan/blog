@@ -1,13 +1,12 @@
 // Shows the read count and reports one read per browser per post, once the
-// reader has spent enough visible time on it and scrolled 60% of the article.
+// reader has spent enough visible time on it (15 to 30s, by post length).
 (() => {
   const el = document.querySelector(".post-reads");
-  const article = document.querySelector(".post-content");
-  if (!el || !article) return;
+  if (!el) return;
 
   const url = `/api/reads/${el.dataset.slug}`;
   const doneKey = `read:${el.dataset.slug}`;
-  const needed = Math.min(60, Math.max(15, Number(el.dataset.minutes) * 60 * 0.3));
+  const needed = Math.min(30, Math.max(15, Number(el.dataset.minutes) * 60 * 0.3));
 
   // localStorage throws when the browser blocks site data
   const store = {
@@ -31,13 +30,10 @@
   if (store.get(doneKey)) return;
 
   let seconds = 0;
-  let scrolled = false;
   const timer = setInterval(async () => {
     if (document.visibilityState !== "visible") return;
     seconds += 1;
-    const rect = article.getBoundingClientRect();
-    if ((window.innerHeight - rect.top) / rect.height >= 0.6) scrolled = true;
-    if (seconds < needed || !scrolled) return;
+    if (seconds < needed) return;
 
     clearInterval(timer);
     const reader = store.get("reader") || crypto.randomUUID();
