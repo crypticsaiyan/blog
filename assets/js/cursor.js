@@ -4,8 +4,8 @@
   if (!cursor) return;
 
   document.addEventListener('mousemove', function (event) {
-    cursor.style.left = (event.clientX - 20) + 'px';
-    cursor.style.top = (event.clientY - 20) + 'px';
+    // translate instead of left/top: no layout on every mouse event
+    cursor.style.translate = (event.clientX - 20) + 'px ' + (event.clientY - 20) + 'px';
     cursor.classList.toggle('hover-link', Boolean(event.target.closest(interactiveSelector)));
   });
 

@@ -309,16 +309,32 @@ ul > li > :not(:first-child) {
     color: var(--link-color);
 }
 
+.fx-toggle {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--placeholder-color);
+    font: inherit;
+}
+.fx-toggle:hover,
+.fx-toggle[aria-pressed="true"] {
+    color: var(--link-color);
+}
+
 /**
- * Grain overlay
+ * Grain, behind the text, only with fx on (fx.js)
  */
 .noisecont {
+    display: none;
     position: fixed;
     inset: 0;
     opacity: 0.18;
-    z-index: 9999;
+    z-index: -1;
     pointer-events: none;
     overflow: hidden;
+}
+.fx .noisecont {
+    display: block;
 }
 .noisecont::before {
     content: "";
@@ -330,7 +346,13 @@ ul > li > :not(:first-child) {
     background-image: url("../images/rainbow-small.webp");
     background-size: 256px 256px;
     will-change: transform;
-    animation: noise 0.1s steps(1) infinite;
+    // 10 keyframes, so about 12 jumps per second
+    animation: noise 0.8s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    .noisecont::before {
+        animation: none;
+    }
 }
 @keyframes noise {
     0% { transform: translate(0, 0); }
@@ -384,12 +406,17 @@ ul > li > :not(:first-child) {
 }
 
 /**
- * Custom cursor
+ * Cursor: native by default, custom one only with fx on (fx.js)
  */
-* {
-    cursor: none !important;
+button,
+[data-hoverable="true"] {
+    cursor: pointer;
 }
 .cursor {
+    display: none;
+    top: 0;
+    left: 0;
+    translate: -100px -100px; // off screen until the first mouse move
     height: 40px;
     width: 40px;
     border-radius: 20px;
@@ -410,12 +437,12 @@ ul > li > :not(:first-child) {
 @keyframes cursorClick {
     50% { background-color: #b4befe; }
 }
-@media (hover: none), (pointer: coarse) {
-    .cursor {
-        display: none;
+@media (hover: hover) and (pointer: fine) {
+    .fx .cursor {
+        display: block;
     }
-    * {
-        cursor: auto !important;
+    .fx * {
+        cursor: none !important;
     }
 }
 

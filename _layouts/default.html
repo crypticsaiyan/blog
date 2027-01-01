@@ -23,7 +23,8 @@
     {%- include footer.html -%}
 
     </div>
-    <script src="{{ '/assets/js/cursor.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/fx.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+    <script src="{{ '/assets/js/cursor.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
     <script src="{{ '/assets/js/copy-code.js' | relative_url }}" defer></script>
     <script src="{{ '/assets/js/scroll-nav.js' | relative_url }}" defer></script>
     <script src="{{ '/assets/js/image-zoom.js' | relative_url }}" defer></script>
