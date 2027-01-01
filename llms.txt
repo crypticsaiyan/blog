@@ -1,0 +1,17 @@
+# Rahul Joshi's blog
+
+> Tech tutorials, learnings and deep dives into rabbit holes.
+
+Blog by Rahul Joshi (crypticsaiyan), a CS undergrad at IIT Dhanbad, about code, setups and building software.
+Author: Rahul Joshi (https://crypticsaiyan.me)
+
+## Posts
+
+- [Build your own Claude Code](https://blog.crypticsaiyan.me/2026/12/29/Build-your-own-Claude-Code.html): Build a mini coding agent in TypeScript step by step, then see how a real harness handles permissions, sandboxing, context, undo, subagents and evals.
+- [Hello World](https://blog.crypticsaiyan.me/2026/08/13/Hello-World.html): Who I am: a CS undergrad at IIT Dhanbad who uses Arch btw, builds TUIs, CLIs and web apps, and likes hackathons.
+
+## Optional
+
+- [All posts as markdown](https://blog.crypticsaiyan.me/llms-full.txt)
+- [RSS feed](https://blog.crypticsaiyan.me/feed.xml)
+- [Author's portfolio](https://crypticsaiyan.me/llms.txt)
